@@ -10,7 +10,7 @@ tint = "#d1fae5"
 on_dark = "#78aea2"
 
 [calendar]
-home = "Octagon Religious-Research Group"
+home = "ORG"
 timezone = "America/New_York"
 storage_prefix = "org-calendar-"
 description = "ORG's ceremonies and meetings, and the calls of the partner communities ORG takes part in, as orgspirituality.org lists them."
@@ -28,6 +28,7 @@ href = "https://octagon-religious-research-group-org.github.io/"
 url = "https://octagon-religious-research-group-org.github.io/"
 name = "ORG"
 mark = "/apple-touch-icon.png"
+kit = true
 nav_label = "Ways around"
 links = [
   { label = "Portal", href = "https://octagon-religious-research-group-org.github.io/" },
