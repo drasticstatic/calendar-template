@@ -216,6 +216,70 @@ class ICalendar(unittest.TestCase):
         self.assertTrue(any("octets" in p for p in calgen.validate_ics_bytes(bad, "x")))
 
 
+def load_sync():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sync_under_test", os.path.join(ROOT, "scripts", "sync.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# A made-up published calendar: every title and name here is invented for the test.
+FEED = "\r\n".join([
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:test", "X-WR-CALNAME:Test Circle", "X-WR-TIMEZONE:America/New_York",
+    *[line for i, (title, rule) in enumerate([
+        ("Circle's Winter Salon", "FREQ=WEEKLY;BYDAY=TH"),
+        ("Consultation between Avery Quill and Tobin Marsh", None),
+        ("Introduction call", None),
+        ("Circle's 1:1 with Avery Quill", None),
+        ("Circle's private planning", None),
+        ("Another Community's Night Meeting", "FREQ=WEEKLY;BYDAY=FR"),
+        ("Coffee with Tobin", None),
+    ]) for line in ["BEGIN:VEVENT", f"UID:test-{i}", "DTSTAMP:20261201T000000Z",
+                    "DTSTART;TZID=America/New_York:20261224T190000", "DTEND;TZID=America/New_York:20261224T200000",
+                    f"SUMMARY:{title}", "DESCRIPTION:Not copied from a local feed.", *([f"RRULE:{rule}"] if rule else []),
+                    "END:VEVENT"]],
+    "END:VCALENDAR", ""])
+
+
+class SyncRules(unittest.TestCase):
+    def test_a_local_feed_comes_across_only_through_its_allowlist(self):
+        sync = load_sync()
+        cal = calgen.read_ics(FEED)[0]
+        src = {"name": "test-local", "feed": "made-up", "uid_prefix": "test", "source_text": "The circle's own published calendar",
+               "only": ["^Circle'?s "], "never": ["(?i)private"], "where": "online", "style": "plain",
+               "summary": "One of the circle's gatherings."}
+        cfg = {"default_timezone": "America/New_York"}
+        out, held = sync.events_from(src, cal, cfg, dt.date(2026, 12, 17), dt.date(2026, 12, 17))
+        self.assertEqual([fm["title"] for fm, _ in out], ["Circle's Winter Salon"])
+        fm, body = out[0]
+        self.assertEqual(fm["source"], "The circle's own published calendar")
+        self.assertNotIn("source_note", {k for k, v in fm.items() if v})
+        self.assertEqual(body, "")  # a local feed's descriptions are not copied
+        reasons = sorted(why for _, why in held)
+        self.assertEqual(reasons.count(sync.HELD_MEETING), 4)  # between, introduction, 1:1, "with" a name
+        self.assertEqual(reasons.count(sync.HELD_NEVER), 1)
+        self.assertEqual(reasons.count(sync.HELD_ONLY), 1)
+
+    def test_apple_rules_are_read(self):
+        sync = load_sync()
+        self.assertEqual(sync.normalize_rrule("FREQ=MONTHLY;BYDAY=SU;BYSETPOS=1"), "FREQ=MONTHLY;BYDAY=1SU")
+        self.assertEqual(sync.normalize_rrule("FREQ=MONTHLY;UNTIL=20261207T045959Z;BYDAY=SU;BYSETPOS=-1"),
+                         "FREQ=MONTHLY;UNTIL=20261207T045959Z;BYDAY=-1SU")
+        self.assertEqual(sync.normalize_rrule("FREQ=WEEKLY;INTERVAL=4;BYDAY=1TU"), "FREQ=WEEKLY;INTERVAL=4;BYDAY=TU")
+        calgen.parse_rrule(sync.normalize_rrule("FREQ=MONTHLY;BYDAY=TU;BYSETPOS=2"), "t")
+
+    def test_a_local_source_without_its_lists_is_refused(self):
+        with Calendar({}) as d:
+            local = os.path.join(d, "sync.local.toml")
+            with open(local, "w") as fh:
+                fh.write('[[source]]\nname = "x"\nfeed = "made-up"\nuid_prefix = "x"\nsource_text = "A calendar"\nonly = ["^X"]\n')
+            with self.assertRaises(SystemExit) as e, contextlib.redirect_stdout(io.StringIO()):
+                load_sync().main(["--root", d])
+            self.assertIn("never", str(e.exception))
+            self.assertNotIn("made-up", str(e.exception))
+
+
 class Payload(unittest.TestCase):
     def test_only_a_change_in_the_events_counts(self):
         a = {"calendar": {}, "events": [{"uid": "a", "title": "A", "next": [], "generated": 1}]}

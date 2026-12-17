@@ -324,6 +324,12 @@ def write_event_page(root, out, cfg, ev, doc, theme_head, header, footer, words,
     where = ESC(words["online"]) if ev.online else ESC(ev.where)
     src_note = f" ({ESC(ev.data['source_note'])})" if ev.data.get("source_note") else ""
     rd = ev.data["_source_read"]
+    src = ev.data["source"]
+    if "://" in src:
+        parts = urllib.parse.urlsplit(src)
+        source_html = f'<a href="{ESC(src)}">{ESC(parts.netloc + parts.path)}</a>'
+    else:
+        source_html = ESC(src)
     body = calgen.md_to_html(ev.body)
     data = {"events": [], "occ": [], "prefix": cfg["storage_prefix"], "zone": cfg["default_timezone"], "words": {}, "built": 0}
     page = head(cfg, f"{ev.title} · {cfg['name']}", ev.summary, base, calgen.event_url(ev, cfg), theme_head) + f"""<body class="cal-body cal-event-page">
@@ -344,7 +350,7 @@ def write_event_page(root, out, cfg, ev, doc, theme_head, header, footer, words,
 <ul class="cal-event-acts">{''.join(acts)}</ul>
 {flyer}
 {('<div class="cal-body-text">' + body + '</div>') if body else ''}
-<p class="cal-source">Read from <a href="{ESC(ev.data['source'])}">{ESC(urllib.parse.urlsplit(ev.data['source']).netloc + urllib.parse.urlsplit(ev.data['source']).path)}</a>{src_note} on {rd.day} {rd:%B %Y}.</p>
+<p class="cal-source">Read from {source_html}{src_note} on {rd.day} {rd:%B %Y}.</p>
 </article>
 </main>
 <footer class="cal-foot"><div class="cal-foot-in">{remembers_block(cfg, words)}</div></footer>
