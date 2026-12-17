@@ -1,0 +1,28 @@
+# The Holy Earth Foundation: the calendar for its home on GitHub (Dec 17, 2026).
+family = "THEF's amber (TONES.md)"
+
+[tones]
+primary = "#d97706"
+deep = "#6b4f1d"
+mid = "#b45309"
+tint = "#fef3c7"
+
+[calendar]
+home = "The Holy Earth Foundation"
+timezone = "America/New_York"
+storage_prefix = "theholyearthfoundation-calendar-"
+description = "The Holy Earth Foundation's gatherings, as its own pages publish them, in your own time zone and calendar app."
+
+[porch]
+url = "https://theholyearthfoundation.github.io/"
+name = "THEF on GitHub"
+mark = "/apple-touch-icon.png"
+kit = true
+links = [
+  { label = "Home", href = "https://theholyearthfoundation.github.io/" },
+  { label = "Retreats", href = "https://retreats.iamoneself.com/" },
+  { label = "Calendar", href = "https://theholyearthfoundation.github.io/calendar/", current = true },
+]
+
+# words.nothing: Nothing is published here yet. When The Holy Earth Foundation publishes a gathering on its own pages, it will be here.
+# index: true

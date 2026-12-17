@@ -1,0 +1,20 @@
+# TMade Alex: the calendar for its home on GitHub (Dec 17, 2026).
+family = "followed from the porch"
+
+[calendar]
+home = "TMade Alex"
+timezone = "America/New_York"
+storage_prefix = "tmadealex-calendar-"
+description = "TMade Alex's gatherings, as its own pages publish them, in your own time zone and calendar app."
+
+[porch]
+url = "https://tmadealex.github.io/"
+name = "TMade Alex"
+follow = "https://raw.githubusercontent.com/TMadeAlex/tmadealex.github.io/main/src/data/site.ts"
+links = [
+  { label = "Home", href = "https://tmadealex.github.io/" },
+  { label = "Calendar", href = "https://tmadealex.github.io/calendar/", current = true },
+]
+
+# words.nothing: Nothing is published here yet. When TMade Alex publishes a gathering on its own pages, it will be here.
+# index: false

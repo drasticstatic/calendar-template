@@ -1,0 +1,20 @@
+# Market Athlete: the calendar for its home on GitHub (Dec 17, 2026).
+family = "followed from the porch"
+
+[calendar]
+home = "Market Athlete"
+timezone = "America/New_York"
+storage_prefix = "marketathlete-calendar-"
+description = "Market Athlete's gatherings, as its own pages publish them, in your own time zone and calendar app."
+
+[porch]
+url = "https://marketathlete.github.io/"
+name = "Market Athlete"
+follow = "https://raw.githubusercontent.com/MarketAthlete/marketathlete.github.io/main/src/data/site.ts"
+links = [
+  { label = "Home", href = "https://marketathlete.github.io/" },
+  { label = "Calendar", href = "https://marketathlete.github.io/calendar/", current = true },
+]
+
+# words.nothing: Nothing is published here yet. When Market Athlete publishes a gathering on its own pages, it will be here.
+# index: true
