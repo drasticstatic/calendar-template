@@ -62,7 +62,7 @@ SCHEMA: dict[str, tuple[str, bool, str]] = {
     "more_url": ("url", False, "the community's own page for this event, or how to join it"),
     "tags": ("tags", False, "short lowercase words to filter by"),
     "status": ("status", False, "confirmed (default), tentative or cancelled"),
-    "source": ("url", True, "the public page this event was read from"),
+    "source": ("source", True, "the public page this event was read from, or, for a calendar shared only by link, its name in words"),
     "source_read": ("date", True, "the day it was read"),
     "source_note": ("str", False, "which calendar or section of that page"),
     "updated": ("date", False, "the day this file last changed in substance (default: source_read)"),
@@ -487,6 +487,15 @@ def validate(path: str, rel: str, cfg: dict, root: str) -> Event:
         elif kind == "url":
             if not isinstance(v, str) or not re.match(r"^https?://[^\s/$.?#][^\s]*$", v):
                 raise EventError(rel, f"{k} must be a web address starting https://")
+            _check_text(cfg, rel, k, v)
+        elif kind == "source":
+            if not isinstance(v, str) or not v.strip():
+                raise EventError(rel, "source is required")
+            if "://" in v:
+                if not re.match(r"^https?://[^\s/$.?#][^\s]*$", v):
+                    raise EventError(rel, "source must be a web address starting https://, or the calendar's name in words")
+            elif "\n" in v or len(v) > 200:
+                raise EventError(rel, "source in words must be one short line")
             _check_text(cfg, rel, k, v)
         elif kind == "tz":
             try:
