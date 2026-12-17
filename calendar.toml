@@ -1,0 +1,25 @@
+# This calendar. Each line is explained in README.md ("calendar.toml").
+[calendar]
+name = "Calendar template"
+home = "drasticstatic"
+description = "A calendar any home can host itself: one file per event, feeds for every other site, and nothing fetched from elsewhere."
+base_url = "https://drasticstatic.github.io/calendar-template/"
+default_timezone = "America/New_York"
+id_domain = "drasticstatic.github.io"
+storage_prefix = "calendar-template-"
+language = "en"
+theme_key = ""
+join_note = ""
+
+[window]
+past_days = 7
+future_days = 400
+
+[privacy]
+# Patterns (regular expressions) no event may carry, on top of the template's own: join links, passcodes,
+# email addresses and phone numbers are always refused.
+forbid = []
+
+[[links]]
+label = "The template on GitHub"
+href = "https://github.com/drasticstatic/calendar-template"

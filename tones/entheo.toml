@@ -1,0 +1,30 @@
+# Entheo Community: its porch (entheocommunity.github.io) is built from the gift-home template, so the calendar
+# follows the porch's own six tones (src/data/site.ts) and mixes them as the porch does. No value is copied here.
+family = "Entheo Community's own, followed from its porch"
+
+[calendar]
+home = "Entheo Community"
+timezone = "America/New_York"
+storage_prefix = "entheo-calendar-"
+description = "Entheo Community's gatherings: weekly assemblies, ceremonies, teachings, walks and retreats, as its own events page lists them."
+join_note = "How to join each gathering, and how to register, is on <a href=\"https://www.entheo.community/events\">entheo.community/events</a>. This calendar copies the times and the words, never a meeting link."
+
+[[calendar.links]]
+label = "Entheo Community's events page"
+href = "https://www.entheo.community/events"
+
+[[calendar.links]]
+label = "Entheo Community on GitHub"
+href = "https://entheocommunity.github.io/"
+
+[porch]
+url = "https://entheocommunity.github.io/"
+name = "Entheo Community"
+mark = "/assets/brand/entheo-community-mark-192.png"
+nav_label = "Ways around"
+follow = "https://raw.githubusercontent.com/EntheoCommunity/entheocommunity.github.io/main/src/data/site.ts"
+links = [
+  { label = "Home", href = "https://entheocommunity.github.io/" },
+  { label = "entheo.community", href = "https://www.entheo.community/" },
+  { label = "Calendar", href = "https://entheocommunity.github.io/calendar/", current = true },
+]

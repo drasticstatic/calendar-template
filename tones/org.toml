@@ -1,0 +1,38 @@
+# O-R-G: TONES.md's emerald. The O-R-G calendar wears a hand-made "tease" theme over this (see its theme.css):
+# the old orgspirituality.org (ink, cream, thin capitals, the community page's sage) with the porch's newer ideas.
+family = "O-R-G's emerald (TONES.md)"
+
+[tones]
+primary = "#059669"
+deep = "#064e3b"
+mid = "#047857"
+tint = "#d1fae5"
+on_dark = "#78aea2"
+
+[calendar]
+home = "Octagon Religious-Research Group"
+timezone = "America/New_York"
+storage_prefix = "org-calendar-"
+description = "ORG's ceremonies and meetings, and the calls of the partner communities ORG takes part in, as orgspirituality.org lists them."
+join_note = "How to join each one is on <a href=\"https://orgspirituality.org/community\">orgspirituality.org/community</a>, or on the partner's own page. This calendar copies the times and the words, never the way in."
+
+[[calendar.links]]
+label = "ORG's community page"
+href = "https://orgspirituality.org/community"
+
+[[calendar.links]]
+label = "ORG on GitHub"
+href = "https://octagon-religious-research-group-org.github.io/"
+
+[porch]
+url = "https://octagon-religious-research-group-org.github.io/"
+name = "ORG"
+mark = "/apple-touch-icon.png"
+nav_label = "Ways around"
+links = [
+  { label = "Portal", href = "https://octagon-religious-research-group-org.github.io/" },
+  { label = "orgspirituality.org", href = "https://orgspirituality.org/" },
+  { label = "Community", href = "https://orgspirituality.org/community" },
+  { label = "Porch", href = "https://octagon-religious-research-group-org.github.io/changelog-astro-public/" },
+  { label = "Calendar", href = "https://octagon-religious-research-group-org.github.io/calendar/", current = true },
+]

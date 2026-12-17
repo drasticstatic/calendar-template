@@ -1,0 +1,23 @@
+# drasticstatic's own family (my-template TONES.md: maroon on navy). The template wears it.
+family = "maroon on navy (drasticstatic's own)"
+
+[tones]
+primary = "#800020"
+deep = "#1a1a2e"
+mid = "#5c1a2b"
+tint = "#fbeef1"
+on_dark = "#f08aa2"
+
+[calendar]
+home = "The calendar template"
+timezone = "America/New_York"
+description = "A calendar any home can host itself: one file per event, feeds for every other site, and nothing fetched from elsewhere."
+
+[porch]
+url = "https://github.com/drasticstatic"
+name = "drasticstatic"
+nav_label = "Ways around"
+links = [
+  { label = "Template", href = "https://github.com/drasticstatic/calendar-template" },
+  { label = "How it works", href = "https://github.com/drasticstatic/calendar-template#readme" },
+]
