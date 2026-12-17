@@ -20,7 +20,7 @@ from elsewhere.*
    ([`SCHEMA.md`](SCHEMA.md)). A bad file stops the build with its name and the reason.
 2. **`python3 -I tools/calgen.py check`** builds a static site into `dist/` with the Python standard library alone:
    the page (upcoming first, a month view, a tag filter, times in the visitor's zone with the event's own beside it,
-   "Add to my calendar" and "Subscribe"), `calendar.ics`, one `.ics` per event, `feeds/events.json`,
+   adding one event or the whole calendar, Google first), `calendar.ics`, one `.ics` per event, `feeds/events.json`,
    `feeds/rss.xml` and `.nojekyll`. It then reads every `.ics` back and compares it with the JSON, event by event.
 3. **`publish.yml`** builds, tests, checks and deploys to GitHub Pages, and fires **one** optional webhook
    (`CALENDAR_WEBHOOK_URL`) only when the set of events changed. Every other service reads the feeds on its own side:
@@ -65,6 +65,67 @@ from elsewhere.*
 | `[privacy] forbid` | patterns no event may carry, on top of the template's (join links, passcodes, email addresses, phone numbers) |
 | `[words]` | any of the page's words in the home's own voice (`online`, `add`, `tickets`, `more`, `subscribe`, …) |
 | `[[links]]` | links in the foot |
+
+## Wearing a home's site
+
+A calendar is served at `https://<home>.github.io/calendar/`, the same address as the home's porch, so it can be a
+page of that site rather than a separate tool. `[site] mode` in `calendar.toml` says how:
+
+- **`kit`: the home's own files, linked, never copied.** For a porch that carries the arrival kit (ORG, PIR,
+  Psanctuary Church, THEF, Psanctuary). `theme/head.html` links `/arrival/arrival.css`, `/arrival/org.css`,
+  `/arrival/org.js` and `/arrival/arrival.js` from the home's own address, the bar holds the kit's `<arrival-nav>`
+  and `<arrival-controls>`, the foot its `<arrival-footer>`. The page tells the kit its own name
+  (`window.ARRIVAL_SITE`), so no file of the home's is changed. The visitor gets the home's menu, search, welcome
+  guide, light and motion, and the home's colour tokens, which `tools/web/calendar.css` uses by the kit's names.
+  **Chosen because it cannot drift:** a change to the home's bar is on the calendar the moment the home publishes it.
+  Nothing is fetched from another address (the kit's icon font and web fonts are the porch's own choice and are not
+  loaded here; the menu's words stand without them). A plain bar with the same links sits under the kit's and shows
+  only where the kit is missing (a local preview).
+- **`copy`: a small local copy, checked.** For a porch built by Next.js or by hand (Entheo, TMade Alex, Rhebekah,
+  Find Your Feathers, Market Athlete, Taylor'd Wraps, Wilson's Lawn). Their stylesheets are hashed per build, so they
+  cannot be linked from another repository. `theme/header.html` and `theme/footer.html` copy the bar's links and
+  look, `theme/tones.css` takes the porch's own tones (`scripts/follow-porch.py`, before every build), and
+  `scripts/porch-drift.py` reads the home's page on every build and says which links differ. **Chosen over copying at
+  build time** because a copy made by parsing another site's built page at each build breaks silently when that
+  page changes; a small copy that is checked says so, and still builds.
+- **`own`:** the template's own bar, for a home without a porch.
+
+## Add this calendar to yours: Google first
+
+Every page and every event offers, in this order: **Google Calendar**, **Apple Calendar**, **Outlook**, then **any
+other app: the .ics feed**, with one plain note that the .ics feed works in Apple Calendar, Outlook, Thunderbird and
+most mail apps, not only on Apple devices. Each step is the one the provider's own help gives (read Dec 17, 2026):
+
+| For | The whole calendar | One event |
+| --- | --- | --- |
+| Google | Other calendars › Add › From URL, paste the address; the page links Google's own "From URL" settings page (`calendar.google.com/calendar/u/0/r/settings/addbyurl`), as Google's help "Subscribe to someone else's calendar" does | "Add to Google Calendar", a `calendar/render?action=TEMPLATE` link. **Google's help does not document this link**; the documented way is to import the event's `.ics` (Settings › Import & export), which the next button gives |
+| Apple | on iPhone or iPad, tap a link to the `.ics` or Add Calendar › Add Subscription Calendar ("Set up multiple calendars on iPhone") | the event's `.ics` |
+| Outlook | Add calendar › Subscribe from web, paste, Import ("Import or subscribe to a calendar in Outlook.com or Outlook on the web"); Outlook refreshes roughly every 3 to 6 hours, sometimes more than 24 | the event's `.ics` (Add calendar › Upload from file) |
+| any app | `calendar.ics` | `ics/<uid>.ics` |
+
+No undocumented deep link (Google's `cid=`, Outlook's `addfromweb`) is used.
+
+## Neighbouring calendars
+
+`[[neighbours]]` in `calendar.toml` (each a `name`, an `https://` `url` and an optional `note`) puts a short row of
+other homes' calendars under the subscribe box: a rapid way across for people who join more than one home's calls.
+
+## The uniform way to keep events
+
+**Each home keeps one public calendar where its keeper already works, and the home's page follows it.** For most
+people that is Google Calendar: make one calendar for the home's public gatherings (for ORG, "ORG gatherings"), set it
+public ("Make available to public"), and copy its public address in iCal format. Then:
+
+1. Put that address only in `sync.local.toml` (git ignores it; it is never committed or printed), as a source with
+   `feed = "<address>"`, an `only` list of the titles that are the home's own gatherings, and a `never` list.
+2. `python3 -I scripts/sync.py` shows the change as a diff of event files; `--write` applies it. Everything else
+   (consultations, other communities' events, anything that names a person) stays out, by the allowlist and by the
+   script's own rules.
+3. The calendar's feeds then carry it to every app and site downstream.
+
+A home whose calendar is already on a public page (PIR, Entheo) uses `sync.toml` and `page = ` instead: the script
+finds the public address on that page each time. An Apple "published" calendar works the same way through
+`sync.local.toml`; Google is the uniform choice because most people already have it.
 
 ## How a community keeps its calendar
 

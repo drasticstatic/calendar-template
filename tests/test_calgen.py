@@ -280,6 +280,28 @@ class SyncRules(unittest.TestCase):
             self.assertNotIn("made-up", str(e.exception))
 
 
+class WearingTheHome(unittest.TestCase):
+    def test_kit_mode_google_first_and_neighbours(self):
+        files = {"events/2026/2026-12-23-test.md": event()}
+        with Calendar(files) as d:
+            with open(os.path.join(d, "calendar.toml"), "a") as fh:
+                fh.write('\n[site]\nmode = "kit"\nname = "A home\'s calendar"\n\n[[neighbours]]\nname = "Next door"\nurl = "https://example.org/calendar/"\n')
+            with contextlib.redirect_stdout(io.StringIO()):
+                calgen.build(d, os.path.join(d, "dist"), dt.date(2026, 12, 17))
+            with open(os.path.join(d, "dist", "index.html")) as fh:
+                page = fh.read()
+            self.assertIn('data-arrival-site="calendar"', page)
+            self.assertIn("window.ARRIVAL_SITE", page)
+            self.assertNotIn("prefers-color-scheme: light", page)  # the kit sets the light, not this page
+            order = [page.index(w) for w in ("Google Calendar.", "Apple Calendar.", "Outlook.", "Any other app")]
+            self.assertEqual(order, sorted(order))
+            self.assertIn("not only on Apple devices", page)
+            self.assertIn('href="https://example.org/calendar/"', page)
+            with open(os.path.join(d, "dist", "e", "test-event", "index.html")) as fh:
+                ev = fh.read()
+            self.assertLess(ev.index("Add to Google Calendar"), ev.index(".ics)"))
+
+
 class Payload(unittest.TestCase):
     def test_only_a_change_in_the_events_counts(self):
         a = {"calendar": {}, "events": [{"uid": "a", "title": "A", "next": [], "generated": 1}]}

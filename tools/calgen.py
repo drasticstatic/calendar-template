@@ -626,6 +626,14 @@ def load_config(root: str) -> dict:
     c["window"].setdefault("future_days", 400)
     c["words"] = raw.get("words", {})
     c["links"] = raw.get("links", [])
+    c["neighbours"] = raw.get("neighbours", [])
+    c["site"] = raw.get("site", {})
+    c["site"].setdefault("mode", "own")
+    if c["site"]["mode"] not in ("own", "kit", "copy"):
+        raise SystemExit("calendar.toml: [site] mode must be own, kit or copy")
+    for n in c["neighbours"]:
+        if not (n.get("name") and str(n.get("url", "")).startswith("https://")):
+            raise SystemExit("calendar.toml: each [[neighbours]] needs a name and an https:// url")
     forbid = list(DEFAULT_FORBID) + [(p, "a word this calendar never publishes") for p in raw.get("privacy", {}).get("forbid", [])]
     c["_forbid"] = [(re.compile(p), what) for p, what in forbid]
     c["_raw"] = raw
