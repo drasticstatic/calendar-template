@@ -1,0 +1,20 @@
+# Find Your Feathers: the calendar for its home on GitHub (Dec 17, 2026).
+family = "followed from the porch"
+
+[calendar]
+home = "Find Your Feathers"
+timezone = "America/New_York"
+storage_prefix = "findyourfeathers-calendar-"
+description = "Find Your Feathers's gatherings, as its own pages publish them, in your own time zone and calendar app."
+
+[porch]
+url = "https://findyourfeathers.github.io/"
+name = "Find Your Feathers"
+follow = "https://raw.githubusercontent.com/FindYourFeathers/findyourfeathers.github.io/main/src/data/site.ts"
+links = [
+  { label = "Home", href = "https://findyourfeathers.github.io/" },
+  { label = "Calendar", href = "https://findyourfeathers.github.io/calendar/", current = true },
+]
+
+# words.nothing: Nothing is published here yet. When Find Your Feathers publishes a gathering on its own pages, it will be here.
+# index: false

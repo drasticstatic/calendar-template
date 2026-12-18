@@ -1,0 +1,26 @@
+# Wilson's Lawn Maintenance: the calendar for its home on GitHub (Dec 17, 2026).
+family = "Wilson's lime (TONES.md)"
+
+[tones]
+primary = "#65a30d"
+deep = "#365314"
+mid = "#4d7c0f"
+tint = "#ecfccb"
+
+[calendar]
+home = "Wilson's Lawn Maintenance"
+timezone = "America/New_York"
+storage_prefix = "wilsonslawnmaintenance-calendar-"
+description = "Wilson's Lawn Maintenance's gatherings, as its own pages publish them, in your own time zone and calendar app."
+
+[porch]
+url = "https://wilsonslawnmaintenance.github.io/"
+name = "Wilson's Lawn Maintenance"
+mark = "/apple-touch-icon.png"
+links = [
+  { label = "Home", href = "https://wilsonslawnmaintenance.github.io/" },
+  { label = "Calendar", href = "https://wilsonslawnmaintenance.github.io/calendar/", current = true },
+]
+
+# words.nothing: Nothing is published here yet. When Wilson's Lawn Maintenance publishes a gathering on its own pages, it will be here.
+# index: true

@@ -1,0 +1,20 @@
+# RhebekahStar: the calendar for its home on GitHub (Dec 17, 2026).
+family = "followed from the porch"
+
+[calendar]
+home = "RhebekahStar"
+timezone = "America/New_York"
+storage_prefix = "rhebekahstar-calendar-"
+description = "RhebekahStar's gatherings, as its own pages publish them, in your own time zone and calendar app."
+
+[porch]
+url = "https://rhebekahstar.github.io/"
+name = "RhebekahStar"
+follow = "https://raw.githubusercontent.com/RhebekahStar/rhebekahstar.github.io/main/src/data/site.ts"
+links = [
+  { label = "Home", href = "https://rhebekahstar.github.io/" },
+  { label = "Calendar", href = "https://rhebekahstar.github.io/calendar/", current = true },
+]
+
+# words.nothing: Nothing is published here yet. When RhebekahStar publishes a gathering on its own pages, it will be here.
+# index: false

@@ -1,0 +1,28 @@
+# Psanctuary Church: the calendar for its home on GitHub (Dec 17, 2026).
+family = "Psanctuary Church's blue (TONES.md)"
+
+[tones]
+primary = "#2563eb"
+deep = "#1e3a8a"
+mid = "#1d4ed8"
+tint = "#dbeafe"
+
+[calendar]
+home = "Psanctuary Church"
+timezone = "America/New_York"
+storage_prefix = "psanctuarychurch-calendar-"
+description = "Psanctuary Church's gatherings, as its own pages publish them, in your own time zone and calendar app."
+
+[porch]
+url = "https://psanctuarychurch.github.io/"
+name = "Psanctuary Church on GitHub"
+mark = "/apple-touch-icon.png"
+kit = true
+links = [
+  { label = "Home", href = "https://psanctuarychurch.github.io/" },
+  { label = "psanctuary.org", href = "https://www.psanctuary.org/" },
+  { label = "Calendar", href = "https://psanctuarychurch.github.io/calendar/", current = true },
+]
+
+# words.nothing: Nothing is published here yet. When Psanctuary Church publishes a gathering on its own pages, it will be here.
+# index: true

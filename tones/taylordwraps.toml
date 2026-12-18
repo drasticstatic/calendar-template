@@ -1,0 +1,26 @@
+# Taylor'd Wraps: the calendar for its home on GitHub (Dec 17, 2026).
+family = "Taylor'd Wraps' magenta (TONES.md)"
+
+[tones]
+primary = "#ec4899"
+deep = "#9d174d"
+mid = "#be185d"
+tint = "#fce7f3"
+
+[calendar]
+home = "Taylor'd Wraps"
+timezone = "America/New_York"
+storage_prefix = "taylordwraps-calendar-"
+description = "Taylor'd Wraps's gatherings, as its own pages publish them, in your own time zone and calendar app."
+
+[porch]
+url = "https://taylordwraps.github.io/"
+name = "Taylor'd Wraps"
+mark = "/apple-touch-icon.png"
+links = [
+  { label = "Home", href = "https://taylordwraps.github.io/" },
+  { label = "Calendar", href = "https://taylordwraps.github.io/calendar/", current = true },
+]
+
+# words.nothing: Nothing is published here yet. When Taylor'd Wraps publishes a gathering on its own pages, it will be here.
+# index: true
