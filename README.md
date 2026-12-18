@@ -40,7 +40,7 @@ from elsewhere.*
 | `events/` | one file per event, by year; `events/retired/` for those that ended (the build skips it) |
 | `assets/` | flyers, served at `/assets/` |
 | `calendar.toml` | the calendar's name, address, zone, words and links |
-| `theme/` | the home's look: `theme.css` (its tokens), `header.html`, `footer.html`, `head.html`, and `tones.css` where it follows its porch |
+| `theme/` | the home's look: `theme.css` (its tokens), `header.html`, `footer.html`, `head.html`, `tones.css` where it follows its porch, and an optional `after-board.html` (a home's own section under the events: never in a feed or the .ics) |
 | `tools/calgen.py` | validate, build, check, expand a rule, make the webhook's payload |
 | `tools/page.py`, `tools/web/` | the human pages, their stylesheet and their one script |
 | `tools/stamp.py`, `scripts/new-calendar.sh` | lay a calendar out for a home |

@@ -231,6 +231,7 @@ def write_site(root: str, out: str, cfg: dict, events: list, doc: dict, occ: lis
 <div id="cal-month" class="cal-month" hidden></div>
 <p class="cal-more-wrap"><button type="button" class="cal-btn" id="cal-more" hidden>{ESC(words['show_more'])}</button></p>
 </section>
+{fill(read_theme(root, "after-board.html"), {'base': ''})}
 <section class="cal-subscribe" aria-labelledby="sub-h">
 <h2 id="sub-h">{ESC(words['subscribe'])}</h2>
 <p>Follow the whole calendar in your own app, and it stays up to date as this calendar changes. Each step is the one the app's own help gives.</p>
