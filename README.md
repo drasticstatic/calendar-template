@@ -40,7 +40,7 @@ from elsewhere.*
 | `events/` | one file per event, by year; `events/retired/` for those that ended (the build skips it) |
 | `assets/` | flyers, served at `/assets/` |
 | `calendar.toml` | the calendar's name, address, zone, words and links |
-| `theme/` | the home's look: `theme.css` (its tokens), `header.html`, `footer.html`, `head.html`, and `tones.css` where it follows its porch |
+| `theme/` | the home's look: `theme.css` (its tokens), `header.html`, `footer.html`, `head.html`, `tones.css` where it follows its porch, and an optional `after-board.html` (a home's own section under the events: never in a feed or the .ics) |
 | `tools/calgen.py` | validate, build, check, expand a rule, make the webhook's payload |
 | `tools/page.py`, `tools/web/` | the human pages, their stylesheet and their one script |
 | `tools/stamp.py`, `scripts/new-calendar.sh` | lay a calendar out for a home |
@@ -126,6 +126,32 @@ public ("Make available to public"), and copy its public address in iCal format.
 A home whose calendar is already on a public page (PIR, Entheo) uses `sync.toml` and `page = ` instead: the script
 finds the public address on that page each time. An Apple "published" calendar works the same way through
 `sync.local.toml`; Google is the uniform choice because most people already have it.
+
+## Following the canonical calendar from GitHub Actions (off until switched on)
+
+`.github/workflows/follow.yml` lets a home's calendar follow its canonical calendar (its public Google calendar)
+without anyone running the sync by hand: three times a day, and by hand from the Actions tab.
+
+- **Off until the secret exists.** The secret `CALENDAR_SYNC_LOCAL` holds the content of the home's untracked
+  `sync.local.toml`. Without it, each run says so in a notice and stops.
+- **The addresses stay secret.** At run time the secret is written to a private temporary file, every address in it
+  is masked in the logs (`scripts/mask-addresses.py`), and nothing prints it; it is never committed or built into a
+  page. A `sync.local.toml` entry that names a source of `sync.toml` gives only that source's address (`name`,
+  `feed`): everything else, the citation included, stays the public source's own.
+- **Read, check, commit, publish.** `scripts/follow.sh` runs the sync and then `tools/calgen.py check`, the privacy
+  tripwire. If the check fails, nothing is committed or published and the run fails, naming each file and the kind of
+  thing found, cut short. If it passes and an event changed, the Actions bot commits the event files and the same
+  workflow publishes to Pages (a push with the workflow's own token does not start `publish.yml`).
+- **A source that cannot be read retires nothing:** its events stay as they were until it can be read again.
+- **Not live until seen:** no page says the calendar follows anything automatically until a home's first run has
+  been seen green.
+
+To switch it on for a home (Christopher's lines):
+
+```sh
+gh secret set CALENDAR_SYNC_LOCAL -R <org>/calendar < ~/<org>/calendar/sync.local.toml
+gh workflow run follow.yml -R <org>/calendar
+```
 
 ## How a community keeps its calendar
 
