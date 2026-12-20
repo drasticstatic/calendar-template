@@ -6,7 +6,7 @@
 from elsewhere.*
 
 ![Template](https://img.shields.io/badge/Template-calendar-800020?style=flat-square)
-![Changed](https://img.shields.io/badge/Changed-2026--12--17-5c1a2b?style=flat-square)
+![Changed](https://img.shields.io/badge/Changed-2026--12--20-5c1a2b?style=flat-square)
 ![Needs](https://img.shields.io/badge/Needs-Python_3.11+_only-1a1a2e?style=flat-square)
 
 **You are here:** drasticstatic › `calendar-template` · a GitHub template repository · `main` is the working branch
@@ -19,7 +19,7 @@ from elsewhere.*
    summary, flyer, `ticketing_url`, `more_url`, tags, a stable `uid`, and the public page it was read from
    ([`SCHEMA.md`](SCHEMA.md)). A bad file stops the build with its name and the reason.
 2. **`python3 -I tools/calgen.py check`** builds a static site into `dist/` with the Python standard library alone:
-   the page (upcoming first, a month view, a tag filter, times in the visitor's zone with the event's own beside it,
+   the page (upcoming first, a month view, a tag filter, a search field, times in the visitor's zone with the event's own beside it,
    adding one event or the whole calendar, Google first), `calendar.ics`, one `.ics` per event, `feeds/events.json`,
    `feeds/rss.xml` and `.nojekyll`. It then reads every `.ics` back and compares it with the JSON, event by event.
 3. **`publish.yml`** builds, tests, checks and deploys to GitHub Pages, and fires **one** optional webhook
@@ -63,7 +63,7 @@ from elsewhere.*
 | `join_note` | one line under the title: where to find how to join |
 | `[window]` | how many days back and ahead the page and feeds expand repeating events (7 and 400) |
 | `[privacy] forbid` | patterns no event may carry, on top of the template's (join links, passcodes, email addresses, phone numbers) |
-| `[words]` | any of the page's words in the home's own voice (`online`, `add`, `tickets`, `more`, `subscribe`, …) |
+| `[words]` | any of the page's words in the home's own voice (`online`, `add`, `tickets`, `more`, `subscribe`, `find`, `find_hint`, `clear`, …) |
 | `[[links]]` | links in the foot |
 
 ## Wearing a home's site
@@ -89,6 +89,18 @@ page of that site rather than a separate tool. `[site] mode` in `calendar.toml` 
   build time** because a copy made by parsing another site's built page at each build breaks silently when that
   page changes; a small copy that is checked says so, and still builds.
 - **`own`:** the template's own bar, for a home without a porch.
+
+## Find a gathering
+
+At the top of the board, one field: as a visitor types, the list and the month show only the gatherings whose title,
+description, place, tags or home hold every word typed (capitals and accents do not count, so "cafe" finds "Café").
+It works with the tag filter (both apply) and in both views; in the list it reaches ahead, two weeks at a time, to
+the next matching date, and in the month it turns to the month of the next match. A line under the field says how
+many match ("7 of 23 gatherings match"), in a polite live region, and the status line stays quiet meanwhile, so a
+screen reader hears one sentence once typing pauses. Escape or the Clear button empties it. A link may ask for a
+search (`?q=walk`); the page never writes what is typed into the address, never keeps it and never sends it.
+Without JavaScript the field is not shown and the whole list shows. Its words are `find`, `find_hint` and `clear` in
+`[words]`; its look is the home's tokens. The `.ics` feeds and the JSON are not touched by it.
 
 ## Add this calendar to yours: Google first
 
