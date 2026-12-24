@@ -1,0 +1,21 @@
+# A private lane. PRIVATE-LANE.md says what each line does. This repository is never made public.
+[calendar]
+name = "{{name}}"
+home = "{{home}}"
+description = "Private: please do not pass this on."
+# There is no page. An event with no more_url points here: the community's own public page, never a private address.
+base_url = "{{page}}"
+default_timezone = "{{timezone}}"
+id_domain = "{{id_domain}}"
+storage_prefix = "{{org}}-private-"
+language = "en"
+
+[window]
+past_days = 7
+future_days = 400
+
+[privacy]
+lane = "private"
+# true only once the community has given a way in for this purpose (member_join_url and its two fields).
+member_links = false
+forbid = []

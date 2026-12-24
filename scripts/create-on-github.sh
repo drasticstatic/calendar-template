@@ -5,6 +5,8 @@
 #   sh scripts/create-on-github.sh <org>               creates <org>/calendar from ~/<org>/calendar
 #   sh scripts/create-on-github.sh --combined [--look] creates drasticstatic/calendar from ~/code/calendar
 #   sh scripts/create-on-github.sh --template [--look] creates drasticstatic/calendar-template, marked a template
+#   sh scripts/create-on-github.sh --private [--look] <org>   creates <org>/calendar-private from ~/<org>/calendar-private,
+#                                                      PRIVATE, never with Pages (PRIVATE-LANE.md)
 #
 # Each: creates the public repository, sets merge commits only (my-template's set-merge-methods.sh), sets its
 # description, topics and website, pushes main, turns GitHub Pages on with GitHub Actions as its source, and runs
@@ -16,6 +18,7 @@ for a in "$@"; do
     --look) look=1 ;;
     --template) mode=template ;;
     --combined) mode=combined ;;
+    --private) mode=private ;;
     -*) echo "unknown option $a" >&2; exit 2 ;;
     *) org="$a" ;;
   esac
@@ -30,6 +33,10 @@ case "$mode" in
     repo="drasticstatic/calendar"; dir="$HOME/code/calendar"; site="https://drasticstatic.github.io/calendar/"
     desc="Every home's calendar in one view: each gathering marked with its home, linking to its own calendar."
     topics="calendar,community,events,github-pages" ;;
+  private)
+    [ -n "$org" ] || { echo "usage: sh scripts/create-on-github.sh --private [--look] <org>" >&2; exit 2; }
+    repo="$org/calendar-private"; dir="$HOME/$org/calendar-private"
+    desc="Private: events that are not open to everyone. Never published." ;;
   *)
     [ -n "$org" ] || { echo "usage: sh scripts/create-on-github.sh [--look] <org> | --combined | --template" >&2; exit 2; }
     repo="$org/calendar"; dir="$HOME/$org/calendar"
@@ -42,6 +49,18 @@ run() { if [ "$look" = 1 ]; then echo "  would run: $*"; else echo "+ $*"; "$@";
 echo "$repo from $dir"
 if gh repo view "$repo" >/dev/null 2>&1; then
   echo "  $repo already exists on GitHub: nothing to create."
+  exit 0
+fi
+if [ "$mode" = private ]; then
+  python3 -I "$dir/tools/calgen.py" check --root "$dir"
+  python3 -I "$dir/tools/calgen.py" guard --root "$dir" --public "$HOME/$org/calendar"
+  run gh repo create "$repo" --private --source "$dir" --remote origin --description "$desc"
+  if [ "$look" = 0 ] && [ "$(gh api "repos/$repo" -q .private)" != "true" ]; then
+    echo "  GitHub does not say $repo is private: nothing pushed." >&2; exit 1
+  fi
+  run sh "$merge" --fix "$repo"
+  run git -C "$dir" push -u origin main
+  echo "  then look at who can read it: https://github.com/$repo/settings/access"
   exit 0
 fi
 run gh repo create "$repo" --public --source "$dir" --remote origin --description "$desc"

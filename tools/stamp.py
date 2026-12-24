@@ -20,7 +20,7 @@ import sys
 import tomllib
 
 TEMPLATE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-COPY = ["tools", "scripts", ".github", ".githooks", "tests", "SCHEMA.md", "FEEDS.md", "DOWNSTREAM.md", "LICENSE",
+COPY = ["tools", "scripts", ".github", ".githooks", "tests", "SCHEMA.md", "PRIVATE-LANE.md", "FEEDS.md", "DOWNSTREAM.md", "LICENSE",
         ".gitignore", ".nojekyll", "sync.example.toml"]
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 

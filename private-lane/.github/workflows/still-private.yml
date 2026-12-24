@@ -1,0 +1,32 @@
+# Fails when this repository is made public, and on any push while it is; then checks the events. It publishes nothing.
+name: still-private
+
+on:
+  public:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Is this repository private?
+        env:
+          PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          if [ "$PRIVATE" != "true" ]; then
+            echo "::error::This repository holds private events and is not private. Make it private again now (Settings, General, Danger Zone), then read PRIVATE-LANE.md, 'If something slipped'."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the events
+        run: python3 -I tools/calgen.py check

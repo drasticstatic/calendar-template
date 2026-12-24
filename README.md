@@ -30,7 +30,9 @@ from elsewhere.*
    `sh scripts/create-on-github.sh <org>` (try `--look` first).
 5. **A home that keeps its events in a public Google Calendar** keeps doing so: `python3 -I scripts/sync.py` reads it
    again from the community's public page and shows the changes as a diff of event files (`--write` applies them).
-6. **The page remembers one thing** (the view last chosen), says so in its foot, and keeps nothing under Global
+6. **Events that are not open to everyone** go in a second repository that is always private and never published:
+   [`PRIVATE-LANE.md`](PRIVATE-LANE.md). The check refuses one of its files in a public calendar.
+7. **The page remembers one thing** (the view last chosen), says so in its foot, and keeps nothing under Global
    Privacy Control. No trackers, no cookies, no request to any other address.
 
 ## What is in it
@@ -45,6 +47,7 @@ from elsewhere.*
 | `tools/page.py`, `tools/web/` | the human pages, their stylesheet and their one script |
 | `tools/stamp.py`, `scripts/new-calendar.sh` | lay a calendar out for a home |
 | `scripts/create-on-github.sh` | the one line that makes it live (Christopher's) |
+| `PRIVATE-LANE.md`, `private-lane/`, `tools/private_lane.py` | the private lane: how it works, its empty skeleton, and the tool that lays one out |
 | `scripts/sync.py`, `sync.example.toml` | follow a public calendar, as a diff |
 | `scripts/follow-porch.py` | take a porch's own tones (for porches built from the gift-home template) |
 | `tones/` | one tones file per home made so far (my-template's TONES.md shades and the porch's links) |
