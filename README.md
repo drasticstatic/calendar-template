@@ -62,6 +62,7 @@ from elsewhere.*
 | `theme_key` | the porch's own name for the visitor's chosen light, read and never written (empty: the system's) |
 | `join_note` | one line under the title: where to find how to join |
 | `[window]` | how many days back and ahead the page and feeds expand repeating events (7 and 400) |
+| `[privacy] join_links` | `true` only where a public meeting's own link may stand in `join_url`, with its source ([`SCHEMA.md`](SCHEMA.md#the-one-exception-a-public-meetings-own-link)); otherwise every join link is refused |
 | `[privacy] forbid` | patterns no event may carry, on top of the template's (join links, passcodes, email addresses, phone numbers) |
 | `[words]` | any of the page's words in the home's own voice (`online`, `add`, `tickets`, `more`, `subscribe`, `find`, `find_hint`, `clear`, …) |
 | `[[links]]` | links in the foot |
