@@ -1,0 +1,13 @@
+#!/bin/sh
+# pre-push: a private lane is pushed only to a repository GitHub says is private. If GitHub cannot be asked, no push.
+url="$2"
+repo="$(printf '%s\n' "$url" | sed -nE 's#^(https://([^/@]*@)?github\.com/|git@github\.com:|ssh://git@github\.com/)([^/]+/[^/]+)$#\3#p' | sed 's#\.git$##')"
+if [ -z "$repo" ]; then
+  echo "✗ not pushed: a private lane goes only to its own private repository on GitHub." >&2
+  exit 1
+fi
+is="$(gh api "repos/$repo" -q .private 2>/dev/null)" || is=""
+if [ "$is" != "true" ]; then
+  echo "✗ not pushed: GitHub does not say that $repo is private (answer: ${is:-none})." >&2
+  exit 1
+fi
