@@ -73,3 +73,8 @@ they do not know a private event retyped by hand in other words.
 From `calendar-template`: `python3 -I tools/private_lane.py <org> --page <the community's public meetings page>` lays it
 out on this machine. The home's owner then runs `sh scripts/create-on-github.sh --private --look <org>`, and again
 without `--look`. **A home with no closed meetings needs none of this.**
+
+**Beside the combined view** (`drasticstatic/calendar`, which lives in `~/code`):
+`python3 -I tools/private_lane.py drasticstatic --calendar ~/code/calendar --dest ~/code/calendar-private`, then
+`sh scripts/create-on-github.sh --private --combined --look` and again without `--look`. Its events are the keeper's own:
+nothing is gathered into it from any home's lane.
