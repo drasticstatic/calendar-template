@@ -7,22 +7,31 @@
 #   sh scripts/create-on-github.sh --template [--look] creates drasticstatic/calendar-template, marked a template
 #   sh scripts/create-on-github.sh --private [--look] <org>   creates <org>/calendar-private from ~/<org>/calendar-private,
 #                                                      PRIVATE, never with Pages (PRIVATE-LANE.md)
+#   sh scripts/create-on-github.sh --private --combined [--look]   the same beside the combined view:
+#                                                      drasticstatic/calendar-private from ~/code/calendar-private
 #
 # Each: creates the public repository, sets merge commits only (my-template's set-merge-methods.sh), sets its
 # description, topics and website, pushes main, turns GitHub Pages on with GitHub Actions as its source, and runs
 # publish.yml once more (the push's own run starts before Pages is on). An existing repository is left as it is.
 set -e
-look=0; mode=org; org=""
+look=0; mode=org; org=""; private=0; combined=0
 for a in "$@"; do
   case "$a" in
     --look) look=1 ;;
     --template) mode=template ;;
-    --combined) mode=combined ;;
-    --private) mode=private ;;
+    --combined) mode=combined; combined=1 ;;
+    --private) private=1 ;;
     -*) echo "unknown option $a" >&2; exit 2 ;;
     *) org="$a" ;;
   esac
 done
+if [ "$private" = 1 ]; then
+  [ "$mode" != template ] || { echo "the template has no private lane" >&2; exit 2; }
+  if [ "$combined" = 1 ]; then
+    [ -z "$org" ] || { echo "--private --combined takes no <org>" >&2; exit 2; }
+  fi
+  mode=private
+fi
 merge="$HOME/code/my-template/scripts/set-merge-methods.sh"
 case "$mode" in
   template)
@@ -34,8 +43,13 @@ case "$mode" in
     desc="Every home's calendar in one view: each gathering marked with its home, linking to its own calendar."
     topics="calendar,community,events,github-pages" ;;
   private)
-    [ -n "$org" ] || { echo "usage: sh scripts/create-on-github.sh --private [--look] <org>" >&2; exit 2; }
-    repo="$org/calendar-private"; dir="$HOME/$org/calendar-private"
+    if [ "$combined" = 1 ]; then
+      # The combined view lives in ~/code, not in a folder named for its owner.
+      repo="drasticstatic/calendar-private"; dir="$HOME/code/calendar-private"; public="$HOME/code/calendar"
+    else
+      [ -n "$org" ] || { echo "usage: sh scripts/create-on-github.sh --private [--look] <org> | --combined" >&2; exit 2; }
+      repo="$org/calendar-private"; dir="$HOME/$org/calendar-private"; public="$HOME/$org/calendar"
+    fi
     desc="Private: events that are not open to everyone. Never published." ;;
   *)
     [ -n "$org" ] || { echo "usage: sh scripts/create-on-github.sh [--look] <org> | --combined | --template" >&2; exit 2; }
@@ -53,7 +67,7 @@ if gh repo view "$repo" >/dev/null 2>&1; then
 fi
 if [ "$mode" = private ]; then
   python3 -I "$dir/tools/calgen.py" check --root "$dir"
-  python3 -I "$dir/tools/calgen.py" guard --root "$dir" --public "$HOME/$org/calendar"
+  python3 -I "$dir/tools/calgen.py" guard --root "$dir" --public "$public"
   run gh repo create "$repo" --private --source "$dir" --remote origin --description "$desc"
   if [ "$look" = 0 ] && [ "$(gh api "repos/$repo" -q .private)" != "true" ]; then
     echo "  GitHub does not say $repo is private: nothing pushed." >&2; exit 1
