@@ -264,7 +264,7 @@ def write_site(root: str, out: str, cfg: dict, events: list, doc: dict, occ: lis
 <div class="cal-foot-in">
 {remembers}
 {('<ul class="cal-links">' + links + '</ul>') if links else ''}
-<p class="cal-built">Built {now:%-d %B %Y}. Each event names the public page it was read from. {ESC(cfg['home'])} keeps this calendar on GitHub; the code is the calendar template.</p>
+<p class="cal-built">Built {now:%-d %B %Y}. Each event names the public page it was read from. {ESC(cfg['kept_by'] or cfg['home'] + ' keeps this calendar on GitHub')}; the code is the calendar template.</p>
 </div>
 </footer>
 {fill(footer, {'base': '', 'name': ESC(cfg['name']), 'home': ESC(cfg['home'])})}
