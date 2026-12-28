@@ -412,6 +412,26 @@ class ThePrivateLane(unittest.TestCase):
         self.assertEqual(self.guard(self.with_link(), now, {"notes.txt": "nothing here\n"})[0], "")
 
 
+class WhoKeepsIt(unittest.TestCase):
+    def foot(self, config):
+        with Calendar({}) as d:
+            with open(os.path.join(d, "calendar.toml"), "w") as fh:
+                fh.write(config)
+            run = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools", "calgen.py"), "check", "--root", d],
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            with open(os.path.join(d, "dist", "index.html"), encoding="utf-8") as fh:
+                return [l for l in fh.read().splitlines() if 'class="cal-built"' in l][0]
+
+    def test_unset_the_footer_says_the_home_keeps_it(self):
+        self.assertIn("Test home keeps this calendar on GitHub; the code is the calendar template.", self.foot(CONFIG))
+
+    def test_a_home_may_say_who_keeps_it(self):
+        line = self.foot(CONFIG + 'kept_by = "A friend <keeps> this calendar for Test home"\n')
+        self.assertIn("A friend &lt;keeps&gt; this calendar for Test home; the code is the calendar template.", line)
+        self.assertNotIn("Test home keeps this calendar on GitHub", line)
+
+
 class Rules(unittest.TestCase):
     def starts(self, start, rule, until=dt.date(2027, 6, 1), excepts=()):
         r = calgen.parse_rrule(rule, "t")

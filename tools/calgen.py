@@ -745,6 +745,7 @@ def load_config(root: str) -> dict:
     c.setdefault("language", "en")
     c.setdefault("description", f"Events of {c['home']}.")
     c.setdefault("join_note", "")
+    c.setdefault("kept_by", "")
     c.setdefault("theme_key", "")
     c["window"] = raw.get("window", {})
     c["window"].setdefault("past_days", 7)
